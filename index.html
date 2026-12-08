@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kódy a šifry – procvičování</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Trebuchet MS",system-ui,sans-serif;color:#1b2a55;background:#f6faff;background-image:linear-gradient(#cfe0f3 1px,transparent 1px),linear-gradient(90deg,#cfe0f3 1px,transparent 1px);background-size:24px 24px}
+header{text-align:center;padding:1.4rem 1rem .2rem}
+h1{margin:0;font-size:2rem;letter-spacing:.02em}
+header p{margin:.2rem;color:#4a5a85}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#f6faffee}
+nav button{font:inherit;font-weight:700;padding:.45rem 1rem;border:2px solid #1b2a55;border-radius:6px;background:#fff;color:#1b2a55;cursor:pointer}
+nav button.on{background:#ffe566;box-shadow:3px 3px 0 #1b2a55}
+main{max-width:880px;margin:auto;padding:0 1rem 3rem}
+section{display:none}section.on{display:block}
+h2{margin:1rem 0 .2rem;font-size:1.5rem}
+h3{margin:.1rem 0 .4rem}
+.t{background:#fff;padding:.8rem 1rem;margin:.8rem 0;border:2px solid #1b2a55;border-left:10px solid #d6336c;border-radius:4px}
+#sb .t{border-left-color:#1c7ed6}#sc .t{border-left-color:#2f9e44}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.5rem}
+input{font:inherit;padding:.4rem .6rem;border:2px solid #9fb3d6;border-radius:6px;min-width:0;color:inherit;background:#fff}
+.row input{flex:1 1 220px}
+button{font:inherit;cursor:pointer}
+.row button,.sol,.tool button{padding:.35rem .8rem;border:2px solid #1b2a55;border-radius:6px;background:#ffe566;color:#1b2a55;font-weight:700}
+.sol{margin-top:.4rem}
+.ok{color:#1f7a3d;font-weight:700}.no{color:#c0392b;font-weight:700}
+.sl{background:#fff3c4;padding:.4rem .6rem;border-radius:6px;margin-top:.4rem}
+.tool{background:#e7f0ff;border:2px dashed #1b2a55;padding:.8rem 1rem;margin:1.2rem 0}
+.tool input{width:100%;margin:.2rem 0 .7rem}
+.tool input[readonly]{background:#fffbe0}
+table{border-collapse:collapse;background:#fff}
+td,th{border:1px solid #9fb3d6;padding:.1rem .5rem;text-align:center;font-family:Consolas,monospace;min-width:1.8em;height:1.6em}
+th{background:#e7f0ff}
+.at{overflow-x:auto;font-size:.85rem;margin:.4rem 0}
+.sx{margin:.5rem 0;overflow-x:auto}
+.key{display:inline-grid;grid-template-columns:repeat(3,auto);font-family:Consolas,monospace;background:#fff}
+.key div{padding:.4rem .9rem;letter-spacing:.2em}
+svg{vertical-align:middle;margin:0 .15rem}
+button:focus-visible,input:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+</style></head><body>
+<header><h1>🔐 Kódy a šifry</h1></header>
+<nav><button class="on" onclick="go('a',this)">1 · ASCII</button><button onclick="go('b',this)">2 · Šifry</button><button onclick="go('c',this)">3 · 🚀 Pro rychlíky</button></nav>
+<main>
+<section id="sa" class="on"><h2>ASCII – kódování znaků</h2>
+<p>Každý znak má v počítači své číslo. Podívej se do tabulky a čísla odděluj lomítkem <b>/</b>.</p>
+<div id="tab" class="at"></div>
+<div id="ta"></div>
+<div class="tool"><h3>🔧 Kodér a dekodér</h3>
+<label>Text → kódy</label> <button onclick="const b=e1.type==='text';e1.type=b?'password':'text';this.textContent=b?'👁 Ukázat text':'🙈 Schovat text'">🙈 Schovat text</button><input id="e1" placeholder="napiš text…" oninput="e2.value=[...e1.value].map(c=>c.charCodeAt(0)).join(' / ')"><input id="e2" readonly>
+<label>Kódy → text</label><input id="d1" placeholder="např. 80 / 82 / 73 / 77 / 65" oninput="d2.value=(d1.value.match(/\d+/g)||[]).map(x=>x>31&&x<127?String.fromCharCode(x):'?').join('')"><input id="d2" readonly></div></section>
+
+<section id="sb"><h2>Šifry</h2>
+<div id="tb"></div>
+<div class="tool"><h3>🔧 Mřížková šifra</h3><ol><li>Napiš do políčka „Text“ nějaké slovo a podívej se, jaký vznikne kód. Jedno písmeno si zkontroluj ručně v mřížce.</li><li>Klikni na <b>Zamíchat písmena</b> – vznikne tvoje vlastní tajná mřížka.</li><li>Zašifruj své slovo a opiš si kód i mřížku.</li><li>Dej kód a mřížku spolužákovi, ať slovo dešifruje podle ní. Pak si role vyměňte.</li></ol><div id="pgt" class="at"></div>
+<button onclick="G=AL;pg()">Původní mřížka</button> <button onclick="G=[...AL].sort(()=>Math.random()-.5).join('');pg()">🔀 Zamíchat písmena</button>
+<p><label>Text → kód (W piš jako V)</label> <button onclick="const b=pi.type==='text';pi.type=b?'password':'text';this.textContent=b?'👁 Ukázat text':'🙈 Schovat text'">🙈 Schovat text</button><input id="pi" oninput="pe()"><input id="po" readonly>
+<label>Kód → text</label><input id="pc" oninput="pd()"><input id="pr" readonly></p></div>
+<div class="tool"><h3>🔧 Sloupcová přesmyčka</h3><label>Text (mezera zabírá políčko)</label><input id="ci" value="ALAN TURING" oninput="cs()">
+<label>Počet sloupců</label><input id="cn" type="number" min="1" max="12" value="3" oninput="cs()" style="width:6rem"><br><label>Šifra</label><input id="co" readonly><div id="cv" class="sx"></div></div>
+<div class="tool"><h3>🔧 Pigpen písmo</h3><input id="gi" placeholder="napiš slovo…" oninput="gs.innerHTML=pig(gi.value)"><div id="gs" class="sx"></div></div></section>
+
+<section id="sc"><h2>🚀 Pro rychlíky</h2><p>Hotovo dřív? Tady se ASCII a šifry míchají dohromady. Je to těžší!</p><div id="tc"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),AL='ABCDEFGHIJKLMNOPQRSTUVXYZ',T=location.hash=='#ucitel';
+let G=AL;
+const up=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),
+n=s=>up(s).toLowerCase().replace(/[\s\/,]+/g,''),
+esc=c=>c.replace(/[&<>]/g,m=>'&#'+m.charCodeAt()+';'),
+grid=g=>'<table><tr><th></th>'+[1,2,3,4,5].map(i=>`<th>${i}</th>`).join('')+'</tr>'+[0,1,2,3,4].map(r=>`<tr><th>${r+1}</th>`+[...g.slice(r*5,r*5+5)].map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>',
+PL='A B C D E F G H CH I J K L M N O P Q R S T U V W X Y Z'.split(' '),
+pig=w=>(up(w).match(/CH|[A-Z]| /g)||[]).map(l=>{if(l==' ')return'<i style="display:inline-block;width:24px"></i>';const i=PL.indexOf(l),r=i/9|0,b=(i%9)/3|0,p=i%3;
+return`<svg viewBox="0 0 60 44" width="56" fill="none" stroke="#1b2a55" stroke-width="3" stroke-linecap="round"><path d="${b>0?'M6 6V38':''}${b<2?'M54 6V38':''}${r>0?'M6 6H54':''}${r<2?'M6 38H54':''}"/><circle cx="${15+p*15}" cy="22" r="3.5" fill="#1b2a55" stroke="none"/></svg>`}).join(''),
+key=()=>'<div class="key">'+[...Array(9)].map((_,k)=>{const r=k/3|0,b=k%3;return`<div style="border-right:${b<2?'2px solid #1b2a55':0};border-bottom:${r<2?'2px solid #1b2a55':0}">${PL.slice(r*9+b*3,r*9+b*3+3).join(' ')}</div>`}).join('')+'</div>',
+cols=(R=['ALA','N T','URI','NG '])=>'<table>'+R.map(r=>'<tr>'+[...r].map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>';
+
+const S={a:[
+{l:'a)',q:'Zakóduj slovo <b>„Jarmark“</b>.',a:['74 / 97 / 114 / 109 / 97 / 114 / 107']},
+{l:'b)',q:'Zakóduj větu <b>„Mam rad sve 4 psy!“</b> (pozor, mezera má taky svůj kód).',a:['77 / 97 / 109 / 32 / 114 / 97 / 100 / 32 / 115 / 118 / 101 / 32 / 52 / 32 / 112 / 115 / 121 / 33']},
+{l:'c)',q:'Dekóduj <b>„75 / 114 / 97 / 108 / 32 / 90 / 97 / 109 / 107 / 117“</b>.',a:['Kral Zamku']},
+{l:'d)',q:'Dekóduj a vyřeš: <b>„40 / 55 / 43 / 51 / 41 / 42 / 50“</b>. Napiš výsledek příkladu.',a:['20'],s:'(7+3)*2 = 20'},
+{l:'e)',q:'Zakóduj <b>„Ahoj!“</b>.',a:['65 / 104 / 111 / 106 / 33']},
+{l:'f)',q:'Dekóduj <b>„80 / 82 / 73 / 77 / 65“</b>. Kdo jsi?',a:['PRIMA']},
+{l:'g)',q:'Velké <b>A</b> má kód 65, malé <b>a</b> má kód 97. O kolik se liší? Platí to i pro B a b?',a:['32']},
+{l:'h)',q:'Zakóduj své jméno a dej kódy spolužákovi k dekódování. Pomůže ti kodér dole.'},
+{l:'i)',q:'Zkus do kodéru napsat <b>č</b>, <b>š</b> nebo <b>ž</b>. Co se stane? Proč asi píšeme „Mam rad psy“ bez diakritiky?',s:'ASCII zná jen kódy 32–127, háčky a čárky v něm nejsou.'}],
+b:[
+{l:'1a)',q:'Zjisti, jak z <b>ALAN TURING</b> vznikla šifra <b>ANUNL RGATI</b>.',x:()=>cols(),s:'Text se píše po řádcích do 3 sloupců (mezera zabere políčko) a čte se po sloupcích.'},
+{l:'1b)',q:'Vymysli jinou šifru jména ALAN TURING. Vyzkoušej to ve sloupcové přesmyčce dole.',s:'2 sloupce: AAUIGLNTRN, 4 sloupce: AILTNAUGNR'},
+{l:'2a)',q:'Pomocí mřížky zašifruj slovo <b>„PROGRAMATOR“</b>. První číslo je pořadí písmene ve skupince (1–5), druhé je číslo skupiny (1–5). Třeba A = 11, D = 41, F = 12.',x:()=>grid(AL),a:['14 / 34 / 53 / 22 / 34 / 11 / 33 / 11 / 54 / 53 / 34']},
+{l:'2b)',q:'Dešifruj <b>„52 / 51 / 41 / 43 / 53 / 34 / 53 / 55 / 51 / 31“</b>.',a:['JEDNOROZEC']},
+{l:'3)',q:'Dešifruj zprávu pomocí klíče. Tečka ukazuje, které písmeno z trojice to je.',x:()=>key()+'<br>'+pig('SPION'),a:['SPION']}],
+c:[
+{l:'1)',q:'<b>Cézar v ASCII:</b> každý kód je o 1 větší, než má být. Od každého čísla odečti 1 a dekóduj: <b>66 / 73 / 80 / 75</b>.',a:['AHOJ']},
+{l:'2)',q:'<b>Dvojitá šifra:</b> v tabulce je slovo ROBOT napsané po řádcích. <b>Krok 1:</b> přečti ho po sloupcích – nejdřív levý sloupec shora dolů, pak pravý. Vznikne nové slovo. <b>Krok 2:</b> toto nové slovo zapiš ASCII kódy.',x:()=>cols(['RO','BO','T ']),a:['82 / 66 / 84 / 79 / 79'],s:'Po sloupcích: RBTOO → 82 / 66 / 84 / 79 / 79'},
+{l:'3)',q:'<b>Mřížka + ASCII:</b> dešifruj mřížkou <b>54 / 11 / 52 / 43 / 45</b> a celé slovo zapiš ASCII kódy (velkými písmeny).',x:()=>grid(AL),a:['84 / 65 / 74 / 78 / 89'],s:'TAJNY → 84 / 65 / 74 / 78 / 89'},
+{l:'4)',q:'<b>Dvojková soustava</b> používá jen 0 a 1. Každé místo má svou hodnotu: 64, 32, 16, 8, 4, 2, 1. Napíšeš <b>1</b>, když tu hodnotu do čísla potřebuješ, a <b>0</b>, když ne.<br>Příklad: <b>A</b> má kód 65 = 64 + 1, takže je to 1000001.<table><tr><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table><b>Úkol:</b> znak „K“ má kód 75. Zapiš ho dvojkově (7 číslic).<br><b>Rada:</b> jdi zleva. Vejde se 64 do 75? Ano → napiš 1, zbývá 75 − 64 = 11. Vejde se 32 do 11? Ne → napiš 0. Pokračuj s číslem 11 (16? 8? 4? 2? 1?), až ti zbyde 0.',a:['1001011'],s:'75 = 64 + 8 + 2 + 1 → 1001011'},
+{l:'5)',q:'<b>Pigpen:</b> dešifruj zprávu (klíč je stejný jako ve 2. sekci).',x:()=>key()+'<br>'+pig('KRYPTO'),a:['KRYPTO']},
+{l:'6)',q:'<b>Boss:</b> dekóduj ASCII a vyřeš příklad: <b>40 / 49 / 50 / 43 / 52 / 41 / 42 / 51</b>.',a:['48'],s:'(12+4)*3 = 48'}]};
+
+for(const k in S)$('t'+k).innerHTML=S[k].map((t,i)=>`<div class="t"><b>${t.l}</b> ${t.q}${t.x?`<div class="sx">${t.x()}</div>`:''}${t.a?`<div class="row"><input id="i${k}${i}" placeholder="Tvoje odpověď" autocomplete="off"><button onclick="ck('${k}',${i})">Zkontrolovat</button><span id="f${k}${i}"></span></div>`:''}${T&&(t.s||t.a)?`<button class="sol" onclick="this.nextElementSibling.hidden^=1">Řešení</button><div class="sl" hidden>${t.s||t.a[0]}</div>`:''}</div>`).join('');
+function ck(k,i){const v=n($('i'+k+i).value),ok=S[k][i].a.some(a=>n(a)==v),f=$('f'+k+i);f.textContent=ok?'✅ Správně!':'❌ Zkus to ještě jednou';f.className=ok?'ok':'no'}
+function go(k,b){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s'+k));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b))}
+const pe=()=>$('po').value=[...up($('pi').value)].filter(c=>G.includes(c==='W'?'V':c)&&c!==' ').map(c=>{const i=G.indexOf(c=='W'?'V':c);return(i%5+1)+''+((i/5|0)+1)}).join(' / '),
+pd=()=>$('pr').value=($('pc').value.replace(/\D/g,'').match(/\d\d/g)||[]).map(x=>{const[p,g]=[...x].map(Number);return G[(g-1)*5+p-1]||'?'}).join(''),
+pg=()=>{$('pgt').innerHTML=grid(G);pe();pd()},
+cs=()=>{const t=[...up($('ci').value)],k=Math.max(1,+$('cn').value||3);let o='';for(let c=0;c<k;c++)for(let i=c;i<t.length;i+=k)if(t[i]!=' ')o+=t[i];$('co').value=o;
+const R=Math.ceil(t.length/k);let h='<table><tr>'+[...Array(k)].map((_,c)=>`<th>${c+1}.</th>`).join('')+'</tr>';
+for(let r=0;r<R;r++){h+='<tr>';for(let c=0;c<k;c++){const ch=t[r*k+c];h+=`<td style="background:hsl(${c*57%360} 85% 88%)">${ch&&ch!=' '?ch:''}</td>`}h+='</tr>'}
+$('cv').innerHTML=h+'</table><small>Čti sloupce shora dolů: 1., 2., 3. …</small>'};
+$('tab').innerHTML='<table>'+[...Array(16)].map((_,r)=>'<tr>'+[0,1,2,3,4,5].map(c=>{const d=32+c*16+r;return`<th>${d}</th><td>${d==32?'MEZERA':d==127?'DEL':esc(String.fromCharCode(d))}</td>`}).join('')+'</tr>').join('')+'</table>';
+pg();cs();
+</script></body></html>
